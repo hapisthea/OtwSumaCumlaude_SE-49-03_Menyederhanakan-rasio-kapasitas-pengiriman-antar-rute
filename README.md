@@ -1,137 +1,152 @@
-# (FPB / GCD (Algoritma Euclidean) Menyederhanakan rasio kapasitas pengiriman antar rute berdasarkan data pada Amazon Delivery Dataset.
+# FPB Algoritma Euclidean: Penyederhanaan Rasio Kapasitas Pengiriman Antar Rute
 
-> [Satu kalimat: aplikasi ini membandingkan algoritma A dan B untuk menyelesaikan masalah apa.]
+Aplikasi web untuk membandingkan **Euclidean Iteratif** dan **Euclidean Rekursif** dalam mencari FPB dari kapasitas pengiriman dua rute.
 
 **Mata Kuliah:** Analisis Kompleksitas Algoritma
-**Kelas / Kelompok:** SE-49-03 / OtwSumaCumlaude
+**Kelas / Kelompok:** SE-49-03 / OTWSumaCumlaude
 
 | Nama | NIM |
 |---|---|
-| Gusti Dwi Pangestu | 103022500098 |
-| Muhammad Hafizh Ala'uddin Dzaky | 103022500119 |
-| Wahyu Setyo Prabowo | 103022500018 |
+| Gusti Dwi Pangestu | 103022500098
+| Muhammad Hafizh Ala'uddin Dzaky | 103022500119
+| Wahyu Setyo Prabowo | 103022500018
 
 ---
 
 ## 1. Deskripsi Studi Kasus
 
-**Latar belakang:** [Situasi nyata yang memunculkan masalah.]
+Perbandingan kapasitas dua rute pengiriman sulit dibaca jika angkanya besar. Dengan membagi keduanya dengan FPB, diperoleh rasio paling sederhana yang mudah dipakai untuk membandingkan beban antar rute.
 
-**Rumusan masalah:** [Apa yang ingin diselesaikan?]
+Contoh: Rute A = 120 paket dan Rute B = 180 paket. FPB(120, 180) = 60, sehingga rasionya **2 : 3**.
 
-**Input:** [Contoh: daftar n transaksi berisi ID dan nominal]
-**Output:** [Contoh: daftar transaksi terurut dari nominal terbesar]
-**Batasan:** [Contoh: n = 100 sampai 100.000]
+- **Input:** dua bilangan bulat positif (kapasitas Rute A dan Rute B)
+- **Output:** FPB dan rasio sederhana
+- **Sumber data:** [Amazon Delivery Dataset](https://www.kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset)
+
+> **Asumsi:** dataset tidak memiliki atribut kapasitas rute. Dalam proyek ini, "rute" diwakili oleh nilai kolom `Area`, dan "kapasitas" adalah jumlah order pada area tersebut. Aplikasi mengambil dua area dengan order terbanyak.
 
 ## 2. Algoritma yang Digunakan
 
-### 2.1 [Nama Algoritma A]
-
-**Cara kerja:**
-1. [Langkah 1]
-2. [Langkah 2]
-3. [Langkah 3]
-
-**Alasan relevan dengan studi kasus:** [Mengapa cocok untuk masalah ini?]
+Keduanya memakai sifat yang sama:
 
 ```text
-[Pseudocode algoritma A]
+FPB(a, b) = FPB(b, a mod b)
+FPB(a, 0) = a
 ```
 
-### 2.2 [Nama Algoritma B]
+### 2.1 Euclidean Iteratif
 
-**Cara kerja:**
-1. [Langkah 1]
-2. [Langkah 2]
-3. [Langkah 3]
+Mengulang operasi sisa bagi dengan `while` sampai sisanya nol.
 
-**Alasan relevan dengan studi kasus:** [Mengapa cocok untuk masalah ini?]
-
-```text
-[Pseudocode algoritma B]
+```javascript
+function gcdIterative(a, b) {
+    while (b !== 0) {
+        let remainder = a % b;
+        a = b;
+        b = remainder;
+    }
+    return a;
+}
 ```
+
+**Relevansi:** menyelesaikan penyederhanaan rasio dengan memori tambahan yang tetap.
+
+### 2.2 Euclidean Rekursif
+
+Fungsi memanggil dirinya sendiri dengan pasangan `(b, a mod b)` sampai `b = 0`.
+
+```javascript
+function gcdRecursive(a, b) {
+    if (b === 0) return a;
+    return gcdRecursive(b, a % b);
+}
+```
+
+**Relevansi:** menyelesaikan masalah yang sama dengan kode yang mengikuti definisi matematisnya, sehingga menjadi pembanding yang adil untuk versi iteratif.
 
 ## 3. Cara Menjalankan Aplikasi
 
-> Sesuaikan perintah di bawah dengan bahasa atau framework yang dipakai. Contoh ini menggunakan Python.
-
-### Prasyarat
-- [Python versi x.x]
-- Git
-
-### Instalasi
+Tidak perlu instalasi. Yang dibutuhkan hanya peramban modern.
 
 ```bash
 git clone https://github.com/[username]/[nama-repo].git
 cd [nama-repo]
-pip install -r requirements.txt
 ```
 
-### Menjalankan
-
-```bash
-python main.py
-```
-
-[Jelaskan cara memakai aplikasi: menu, input yang diminta, atau alamat lokal seperti http://localhost:8000]
+1. Buka `index.html` di peramban.
+2. Isi kapasitas Rute A dan Rute B, lalu klik **Hitung FPB dan Rasio**.
+3. (Opsional) Unduh `amazon_delivery.csv` dari Kaggle, lalu muat lewat tombol pilih file.
+4. Klik **Jalankan Benchmark** dan tunggu sampai grafik muncul.
 
 ## 4. Screenshot Aplikasi
 
 ### 4.1 Halaman Utama
-![Halaman utama aplikasi](docs/screenshots/halaman-utama.png)
+[Halaman utama]
 
-[Jelaskan apa yang terlihat dan fungsinya.]
+Berisi judul studi kasus, form input, dan hasil perhitungan.
 
 ### 4.2 Input Data
-![Input data](docs/screenshots/input-data.png)
+[Input data]
 
-[Jelaskan cara memasukkan data.]
+Kapasitas dapat diisi manual atau dihitung dari file CSV.
 
-### 4.3 Hasil Eksekusi
-![Hasil eksekusi](docs/screenshots/hasil.png)
+### 4.3 Hasil Perhitungan
+[Hasil perhitungan]
 
-[Jelaskan output dan waktu eksekusi yang ditampilkan.]
+Menampilkan FPB dari kedua algoritma, rasio sederhana, dan langkah perhitungan versi iteratif.
 
 ## 5. Grafik Perbandingan Running Time
 
-![Grafik perbandingan running time](docs/screenshots/grafik-running-time.png)
+[Grafik perbandingan running time]
 
-**Lingkungan pengujian**
-- Prosesor: [..]
-- RAM: [..]
-- Sistem operasi: [..]
-- Bahasa / versi: [..]
-- Jumlah pengulangan per ukuran input: [misalnya 5 kali, diambil rata-rata]
+**Metode pengujian**
+- Untuk tiap n, dibuat 1.000 pasangan bilangan acak (seed tetap) pada rentang 1 sampai n.
+- Seluruh pasangan dihitung 200 kali per percobaan.
+- Diambil median dari 9 percobaan, dengan urutan kedua algoritma diselang-seling.
 
-| Ukuran input (n) | [Algoritma A] (ms) | [Algoritma B] (ms) |
-|---:|---:|---:|
-| 100 | | |
-| 1.000 | | |
-| 10.000 | | |
-| 100.000 | | |
+**Lingkungan pengujian:** Linux, Intel Xeon 2,30 GHz (2 core), RAM 7,8 GB, Chromium 159 (headless).
+
+Di sini n adalah **nilai maksimum kapasitas**, bukan jumlah baris dataset.
+
+| n | Rata-rata langkah modulo | Iteratif (ns) | Rekursif (ns) | Rekursif / Iteratif |
+|---:|---:|---:|---:|---:|
+| 100 | 3,93 | 53,5 | 69,5 | 1,30 |
+| 1.000 | 5,79 | 76,5 | 98,5 | 1,29 |
+| 5.000 | 7,19 | 90,5 | 118,0 | 1,30 |
+| 10.000 | 7,76 | 97,0 | 130,0 | 1,34 |
+| 50.000 | 9,22 | 113,0 | 154,5 | 1,37 |
+| 100.000 | 9,70 | 113,0 | 157,0 | 1,39 |
 
 ## 6. Kelas Kompleksitas
 
-| Algoritma | Best case | Average case | Worst case | Kompleksitas ruang |
+| Algoritma | Best case | Average case | Worst case | Ruang tambahan |
 |---|---|---|---|---|
-| [Algoritma A] | O(..) | O(..) | O(..) | O(..) |
-| [Algoritma B] | O(..) | O(..) | O(..) | O(..) |
+| Iteratif | O(1) | O(log min(a,b)) | O(log min(a,b)) | O(1) |
+| Rekursif | O(1) | O(log min(a,b)) | O(log min(a,b)) | O(log min(a,b)) |
 
-**Penjelasan analisis:**
-- **[Algoritma A]:** [Operasi dasar, jumlah eksekusinya, atau relasi rekurensnya.]
-- **[Algoritma B]:** [Operasi dasar, jumlah eksekusinya, atau relasi rekurensnya.]
+**Penjelasan**
+- **Operasi dasar:** modulo (`a % b`).
+- **Best case:** salah satu bilangan habis membagi yang lain, sehingga hanya perlu satu atau dua langkah.
+- **Worst case:** terjadi pada dua bilangan Fibonacci berurutan. Secara umum, setiap dua langkah nilai bilangan berkurang lebih dari setengahnya, sehingga jumlah langkahnya logaritmik.
+- **Ruang:** versi rekursif menyimpan satu frame di call stack untuk setiap pemanggilan.
+
+Analisis ini menganggap satu operasi modulo berbiaya konstan, yang wajar untuk rentang angka yang diuji.
 
 ## 7. Analisis Perbandingan
 
-**Hasil empiris:** [Algoritma mana yang lebih cepat, pada ukuran input berapa, dan seberapa jauh selisihnya?]
+**Hasil empiris.** Versi iteratif lebih cepat pada semua ukuran. Versi rekursif membutuhkan waktu sekitar 1,3 sampai 1,4 kali lebih lama.
 
-**Kesesuaian dengan teori:** [Apakah pola pertumbuhan waktunya sesuai Big-O? Contoh: saat n naik 10 kali, O(n²) idealnya naik sekitar 100 kali, sedangkan O(n log n) sekitar 10–17 kali untuk rentang n di atas.]
+**Kesesuaian dengan teori.** Saat n naik 1.000 kali (100 ke 100.000), rata-rata langkah naik sekitar 2,5 kali, dan waktu naik sekitar 2,1 kali (iteratif) serta 2,3 kali (rekursif). Pertumbuhan yang jauh lebih lambat daripada n ini sesuai dengan O(log min(a,b)).
 
-**Penyimpangan:** [Adakah hasil yang tidak sesuai teori? Jelaskan kemungkinan penyebabnya, misalnya overhead rekursi, cache, atau n yang terlalu kecil.]
+**Mengapa berbeda padahal kelasnya sama?** Big-O mengabaikan faktor konstanta. Kedua versi melakukan operasi modulo yang sama banyaknya, tetapi versi rekursif kemungkinan menanggung biaya tambahan dari pemanggilan fungsi dan call stack.
 
-**Kesimpulan:** [Algoritma mana yang lebih tepat untuk studi kasus ini dan mengapa.]
+**Keterbatasan.** Waktu yang diukur sangat kecil (nanodetik), sehingga dipengaruhi optimasi mesin JavaScript, beban komputer, dan overhead perulangan pengujian. Angka dapat berbeda di perangkat lain. Kemiripan hasil pada n = 50.000 dan 100.000 masih wajar karena selisih rata-rata langkahnya kecil.
+
+**Kesimpulan.** Versi iteratif lebih tepat untuk studi kasus ini karena lebih cepat pada pengujian dan memakai ruang O(1). Versi rekursif tetap layak karena kodenya ringkas dan selisihnya tidak terasa oleh pengguna untuk satu perhitungan.
 
 ## 8. Referensi
 
-1. [Penulis]. ([Tahun]). *[Judul buku/artikel]*. [Penerbit/Jurnal].
-2. [Nama situs]. "[Judul halaman]". [URL] (diakses [tanggal]).
+1. Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to algorithms* (4th ed.). MIT Press.
+2. Knuth, D. E. (1997). *The art of computer programming, Vol. 2: Seminumerical algorithms* (3rd ed.). Addison-Wesley.
+3. Levitin, A. (2012). *Introduction to the design and analysis of algorithms* (3rd ed.). Pearson.
+4. Suthar, S. (n.d.). *Amazon delivery dataset* [Data set]. Kaggle. https://www.kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset
