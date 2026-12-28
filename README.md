@@ -78,20 +78,24 @@ cd [nama-repo]
 3. (Opsional) Unduh `amazon_delivery.csv` dari Kaggle, lalu muat lewat tombol pilih file.
 4. Klik **Jalankan Benchmark** dan tunggu sampai grafik muncul.
 
+
 ## 4. Screenshot Aplikasi
 
 ### 4.1 Halaman Utama
-[Halaman utama]
+
+![Halaman Utama](4.1_halaman_utama.png)
 
 Berisi judul studi kasus, form input, dan hasil perhitungan.
 
 ### 4.2 Input Data
-[Input data]
 
-Kapasitas dapat diisi manual atau dihitung dari file CSV.
+![Input Data](4.2_input_data.png)
+
+Kapasitas dapat diisi manual melalui form input.
 
 ### 4.3 Hasil Perhitungan
-[Hasil perhitungan]
+
+![Hasil Perhitungan](4.3_hasil_perhitungan.png)
 
 Menampilkan FPB dari kedua algoritma, rasio sederhana, dan langkah perhitungan versi iteratif.
 
