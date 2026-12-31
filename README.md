@@ -23,7 +23,7 @@ Contoh: Rute A = 120 paket dan Rute B = 180 paket. FPB(120, 180) = 60, sehingga 
 - **Output:** FPB dan rasio sederhana
 - **Sumber data:** [Amazon Delivery Dataset](https://www.kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset)
 
-> **Asumsi:** dataset tidak memiliki atribut kapasitas rute. Dalam proyek ini, "rute" diwakili oleh nilai kolom `Area`, dan "kapasitas" adalah jumlah order pada area tersebut. Aplikasi mengambil dua area dengan order terbanyak.
+> **Asumsi:** aplikasi belum membaca dataset tersebut. Kapasitas kedua rute diisi manual lewat form, dan benchmark memakai bilangan uji yang dibentuk dari rumus.
 
 ## 2. Algoritma yang Digunakan
 
@@ -69,14 +69,13 @@ function gcdRecursive(a, b) {
 Tidak perlu instalasi. Yang dibutuhkan hanya peramban modern.
 
 ```bash
-git clone https://github.com/[username]/[nama-repo].git
-cd [nama-repo]
+git clone https://github.com/hapisthea/OtwSumaCumlaude_SE-49-03_Menyederhanakan-rasio-kapasitas-pengiriman-antar-rute.git
+cd OtwSumaCumlaude_SE-49-03_Menyederhanakan-rasio-kapasitas-pengiriman-antar-rute
 ```
 
 1. Buka `index.html` di peramban.
 2. Isi kapasitas Rute A dan Rute B, lalu klik **Hitung FPB dan Rasio**.
-3. (Opsional) Unduh `amazon_delivery.csv` dari Kaggle, lalu muat lewat tombol pilih file.
-4. Klik **Jalankan Benchmark** dan tunggu sampai grafik muncul.
+3. Klik Jalankan Benchmark untuk menampilkan grafik. Tombol Hapus Grafik mengosongkannya.
 
 
 ## 4. Screenshot Aplikasi
@@ -104,13 +103,13 @@ Menampilkan FPB dari kedua algoritma, rasio sederhana, dan langkah perhitungan v
 [Grafik perbandingan running time]
 
 **Metode pengujian**
-- Untuk tiap n, dibuat 1.000 pasangan bilangan acak (seed tetap) pada rentang 1 sampai n.
-- Seluruh pasangan dihitung 200 kali per percobaan.
-- Diambil median dari 9 percobaan, dengan urutan kedua algoritma diselang-seling.
+- Untuk tiap n dipakai satu pasangan bilangan: a = n × 997 dan b = (n − 1) × 991.
+- Tiap algoritma dipanasi 100 kali, lalu dijalankan 20.000 kali. Waktu total dibagi 20.000.
+- Versi iteratif selalu diukur lebih dulu, lalu versi rekursif.
 
 **Lingkungan pengujian:** Linux, Intel Xeon 2,30 GHz (2 core), RAM 7,8 GB, Chromium 159 (headless).
 
-Di sini n adalah **nilai maksimum kapasitas**, bukan jumlah baris dataset.
+Di sini n adalah pembentuk bilangan uji, bukan kapasitas itu sendiri dan bukan jumlah baris dataset.
 
 | n | Rata-rata langkah modulo | Iteratif (ns) | Rekursif (ns) | Rekursif / Iteratif |
 |---:|---:|---:|---:|---:|
@@ -120,6 +119,8 @@ Di sini n adalah **nilai maksimum kapasitas**, bukan jumlah baris dataset.
 | 10.000 | 7,76 | 97,0 | 130,0 | 1,34 |
 | 50.000 | 9,22 | 113,0 | 154,5 | 1,37 |
 | 100.000 | 9,70 | 113,0 | 157,0 | 1,39 |
+
+Jumlah langkah modulo dihitung terpisah dari pasangan bilangan di atas; aplikasi tidak menampilkannya.
 
 ## 6. Kelas Kompleksitas
 
@@ -144,9 +145,12 @@ Analisis ini menganggap satu operasi modulo berbiaya konstan, yang wajar untuk r
 
 **Mengapa berbeda padahal kelasnya sama?** Big-O mengabaikan faktor konstanta. Kedua versi melakukan operasi modulo yang sama banyaknya, tetapi versi rekursif kemungkinan menanggung biaya tambahan dari pemanggilan fungsi dan call stack.
 
-**Keterbatasan.** Waktu yang diukur sangat kecil (nanodetik), sehingga dipengaruhi optimasi mesin JavaScript, beban komputer, dan overhead perulangan pengujian. Angka dapat berbeda di perangkat lain. Kemiripan hasil pada n = 50.000 dan 100.000 masih wajar karena selisih rata-rata langkahnya kecil.
+**Keterbatasan.** 
+- Hanya satu pasangan bilangan per n.
+- Waktu yang diukur sangat kecil, sedangkan ketelitian performance.now() di peramban terbatas.
+- Hasil dipengaruhi optimasi mesin JavaScript, urutan pengujian, dan beban komputer. Nilai n = 100 yang relatif tinggi mungkin karena diukur paling awal.
 
-**Kesimpulan.** Versi iteratif lebih tepat untuk studi kasus ini karena lebih cepat pada pengujian dan memakai ruang O(1). Versi rekursif tetap layak karena kodenya ringkas dan selisihnya tidak terasa oleh pengguna untuk satu perhitungan.
+**Kesimpulan.** Versi iteratif lebih tepat untuk studi kasus ini karena memakai ruang O(1) dan lebih cepat pada median pengujian. Versi rekursif tetap layak karena kodenya ringkas dan selisihnya tidak terasa oleh pengguna untuk satu perhitungan.
 
 ## 8. Referensi
 
